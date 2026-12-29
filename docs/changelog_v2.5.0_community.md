@@ -38,6 +38,13 @@
 
 ---
 
+### Icons and images
+
+- New icons for the **ZRC-90**, **ZXT-120** and **ZXT-600**.
+- Sharper pictures of the **ZRC-90** and **ZXT-600**, and a new app image.
+
+---
+
 ### Under the hood
 
 - Node.js 22 and homey-zwavedriver 2.2.6.
