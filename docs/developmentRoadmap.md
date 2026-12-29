@@ -110,7 +110,7 @@ Needs at least one AC device and the ZRC-90 on Homey for the 🔍 items.
 | ZXT-600 parameter 25 🔍 ❗ #53 | open | app size 2 / 0 – 32, manual size 2 / 1 – 6 + 201 – 228 (inconsistent table), Z-Wave JS size 1 / 0 – 32. Read it back on a device before changing |
 | Setpoint report | open | `readUIntBE` → `readIntBE`; log a report in °F (`Scale 1`) instead of ignoring it |
 | `driver.implementation.md` per driver 🔍 | open | as the Aqara app: command classes and versions, parameters vs manual and Z-Wave JS, report behaviour, FLiRS / always listening; ZXT-120 product types 263 / 265 / 267 (not in Z-Wave JS) |
-| Update eslint 6 | open | development only, not in the app. Update eslint and `eslint-config-athom` to a current version, adapt the lint configuration and run `npm audit`. Expected to solve the open alerts for cross-spawn, tmp and flatted; replaces the Dependabot PRs #57, #58, #60 and #61 |
+| Update eslint 6 | ✅ | development only, not in the app. eslint 8.57.1 with `eslint-config-athom` 4.0.2, the newest eslint that this config supports (`<9`); arrow function parentheses adapted, no rules changed. Replaces the Dependabot PRs #57, #58, #60 and #61 |
 
 ## Release 3 — v2.7.0: ZXT-800
 
@@ -140,7 +140,7 @@ critically on the base class from release 2, credit the author, and close the PR
 | 💡 Fourth fan speed "Quiet" (forum #22) | Fan Mode CC v4 / v5 has Quiet; only if the device reports it as supported |
 | 💡 Learning fan speed / swing (forum #41, #44, #112) | not possible: the learning table has no fan locations (manual); answer in the first post |
 | 💡 New devices | ZTS-110 / ZTS-100 thermostat (forum #19), ZTS-500 (#110), ZXT-310 AV extender (#43), ZRC-100 remote (#66, #67, #47), Remotec TRV REMEZTRVV01 (#111). Z-Wave JS has files for zts-110, zts-500, zxt-310 and zrc-100; the TRV is not in the Remotec (0x5254) folder. Only with a test device |
-| eslint 9 / `eslint-config-athom` 4 | together with the other apps (Frient: peer dependency conflict) |
+| eslint 9 or later | eslint 8 is no longer supported, but `eslint-config-athom` 4.0.2 requires eslint `<9`: wait for a newer config, then together with the other apps |
 
 ## Custom flow cards vs. system flow cards
 
