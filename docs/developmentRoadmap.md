@@ -110,6 +110,7 @@ Needs at least one AC device and the ZRC-90 on Homey for the 🔍 items.
 | ZXT-600 parameter 25 🔍 ❗ #53 | open | app size 2 / 0 – 32, manual size 2 / 1 – 6 + 201 – 228 (inconsistent table), Z-Wave JS size 1 / 0 – 32. Read it back on a device before changing |
 | Setpoint report | open | `readUIntBE` → `readIntBE`; log a report in °F (`Scale 1`) instead of ignoring it |
 | `driver.implementation.md` per driver 🔍 | open | as the Aqara app: command classes and versions, parameters vs manual and Z-Wave JS, report behaviour, FLiRS / always listening; ZXT-120 product types 263 / 265 / 267 (not in Z-Wave JS) |
+| Update eslint 6 | open | development only, not in the app. Update eslint and `eslint-config-athom` to a current version, adapt the lint configuration and run `npm audit`. Expected to solve the open alerts for cross-spawn, tmp and flatted; replaces the Dependabot PRs #57, #58, #60 and #61 |
 
 ## Release 3 — v2.7.0: ZXT-800
 
