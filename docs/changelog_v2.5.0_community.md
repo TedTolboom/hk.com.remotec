@@ -13,6 +13,7 @@
 - **ZXT-120, ZXT-600:** devices paired before July 2018 miss the on/off status and the fan mode. They are now added when
   the app starts; pairing again is not needed.
 - **ZXT-120, ZXT-600:** a mode that the app doesn't know no longer clears the temperature or changes the on/off status.
+- **ZXT-600:** the fan mode that the device reports is now shown; before, the report was ignored.
 
 ---
 
