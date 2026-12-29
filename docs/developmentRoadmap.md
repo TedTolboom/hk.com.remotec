@@ -49,6 +49,8 @@ No device needed: every item follows from the code or the manuals.
 | Setpoint sent with type "not supported" | ✅ | in Off / Resume / Fan only / Away (ZXT-600 also Auto) `target_temperature` sends `THERMOSTAT_SETPOINT_SET` with an invalid type. Use the type of the last heat / cool mode or reject with a clear message. **Done:** rejected with a clear message |
 | `mapMode2Setpoint.setPointType` typo | ✅ | the "not supported" guard never works; values are stored under `thermostatSetpointValue.not supported` (3 × per driver) |
 | Missing `.catch()` | ✅ | ZXT-120 mode report parser (`setStoreValue`, `setCapabilityValue`), ZRC-90 both `trigger()` calls; an unhandled rejection can stop the app on Node 22 |
+| Missing `AC_onoff` / `FAN_mode` on old devices | ✅ | 23,942 crash reports of v2.4.3 (`Invalid Capability: AC_onoff`, ZXT-120): devices paired before July 2018 never got these capabilities. Added at init with `addCapability()` |
+| Unknown thermostat mode | ✅ | 209 crash reports of v2.4.3 (`"undefined" is not valid JSON`, ZXT-120). The mode is not in the reports; v2.3.1 reported Auto, Auxiliary Heat, Furnace, Moist Air and Reserved0. Now logged and ignored. Tested with a simulated device only |
 | `new Buffer()` | ✅ | `Buffer.alloc(2)` (app.js, 2 × per AC driver) |
 | Dead code and legacy keys | ✅ | ZXT-600 stores `thermostatSetpointValue.fixed = 25` at every start (never read); `"branch": "master"` in the driver composes; `pid` in ZRC-90 (`zwaveAllianceProductId`) |
 
