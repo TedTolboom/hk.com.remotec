@@ -236,9 +236,10 @@ class ZXT600 extends ZwaveDevice {
       report: 'THERMOSTAT_FAN_MODE_REPORT',
       reportParserV4: report => {
         if (!report) return null;
-        if (Object.prototype.hasOwnProperty.call(report, 'Level') && Object.prototype.hasOwnProperty.call(report.Level, 'Mode')) {
-          this.log('FAN Mode Report received:', report.Level.Mode);
-          return report.Level.Mode;
+        // Version 4 reports the fan mode in Properties1, the same field as in the set command
+        if (Object.prototype.hasOwnProperty.call(report, 'Properties1') && Object.prototype.hasOwnProperty.call(report.Properties1, 'Fan Mode')) {
+          this.log('FAN Mode Report received:', report.Properties1['Fan Mode']);
+          return report.Properties1['Fan Mode'];
         }
         return null;
       },
