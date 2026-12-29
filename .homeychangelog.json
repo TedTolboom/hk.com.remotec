@@ -16,5 +16,9 @@
   },
   "2.4.3": {
     "en": "Updated inclusion instructions for the Scene Master (ZRC-90)"
+  },
+  "2.5.0": {
+    "en": "Requires Homey 12.9.0. Fixed: the flow card that sets the setpoint of a thermostat mode always failed (ZXT-120, ZXT-600). Setting the temperature in Off, Resume, Fan only or Away now shows a message instead of sending an invalid command. Older ZXT-120 and ZXT-600 devices get the missing on/off status and fan mode; unknown modes are ignored. The ZXT-600 now shows the fan mode that the device reports. Corrected pairing instructions for the ZXT-120 (press PROG once; choose the listening mode first) and the Scene Master ZRC-90 (reset first). Clearer settings and flow cards, now in 13 languages.",
+    "nl": "Vereist Homey 12.9.0. Opgelost: de flowkaart die de temperatuur van een thermostaatmodus instelt, faalde altijd (ZXT-120, ZXT-600). De temperatuur instellen in Uit, Hervatten, Alleen ventilator of Afwezig geeft nu een melding in plaats van een ongeldige opdracht. Oudere ZXT-120- en ZXT-600-apparaten krijgen de ontbrekende aan/uit-status en ventilatormodus; onbekende modi worden genegeerd. De ZXT-600 toont nu de ventilatormodus die het apparaat meldt. Gecorrigeerde koppelinstructies voor de ZXT-120 (één keer op PROG drukken; eerst de luistermodus kiezen) en de Scene Master ZRC-90 (eerst resetten). Duidelijkere instellingen en flowkaarten, nu in 13 talen."
   }
 }
