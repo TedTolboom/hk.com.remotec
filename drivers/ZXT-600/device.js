@@ -57,7 +57,7 @@ class ZXT600 extends ZwaveDevice {
     // this.printNode();
 
     // Devices paired before these capabilities were added (July 2018) don't have them yet
-    const missingCapabilities = ['AC_onoff', 'FAN_mode'].filter(capabilityId => !this.hasCapability(capabilityId));
+    const missingCapabilities = ['AC_onoff', 'FAN_mode'].filter((capabilityId) => !this.hasCapability(capabilityId));
     for (const capabilityId of missingCapabilities) {
       this.log('Adding missing capability', capabilityId);
       await this.addCapability(capabilityId).catch(this.error);
@@ -80,7 +80,7 @@ class ZXT600 extends ZwaveDevice {
       },
       get: 'THERMOSTAT_MODE_GET', // RAW NodeID, 0x40,0x02
       set: 'THERMOSTAT_MODE_SET',
-      setParserV3: value => {
+      setParserV3: (value) => {
         this.log('Setting mode to:', value);
         // >>> Update thermostat setpoint based on matching thermostat mode
         const setPointType = mapMode2Setpoint[value];
@@ -107,7 +107,7 @@ class ZXT600 extends ZwaveDevice {
         };
       },
       report: 'THERMOSTAT_MODE_REPORT',
-      reportParserV3: report => {
+      reportParserV3: (report) => {
         if (!report) return null;
         if (Object.prototype.hasOwnProperty.call(report, 'Level') && Object.prototype.hasOwnProperty.call(report.Level, 'Mode')) {
           this.log('Mode Report received:', report.Level.Mode);
@@ -180,7 +180,7 @@ class ZXT600 extends ZwaveDevice {
         };
       },
       report: 'THERMOSTAT_SETPOINT_REPORT',
-      reportParser: report => {
+      reportParser: (report) => {
         if (report && Object.prototype.hasOwnProperty.call(report, 'Level2')
           && Object.prototype.hasOwnProperty.call(report.Level2, 'Scale')
           && Object.prototype.hasOwnProperty.call(report.Level2, 'Precision')
@@ -224,7 +224,7 @@ class ZXT600 extends ZwaveDevice {
       },
       get: 'THERMOSTAT_FAN_MODE_GET',
       set: 'THERMOSTAT_FAN_MODE_SET',
-      setParserV4: value => {
+      setParserV4: (value) => {
         this.log('Setting FAN mode to:', value);
         return {
           Properties1: {
@@ -234,7 +234,7 @@ class ZXT600 extends ZwaveDevice {
         };
       },
       report: 'THERMOSTAT_FAN_MODE_REPORT',
-      reportParserV4: report => {
+      reportParserV4: (report) => {
         if (!report) return null;
         // Version 4 reports the fan mode in Properties1, the same field as in the set command
         if (Object.prototype.hasOwnProperty.call(report, 'Properties1') && Object.prototype.hasOwnProperty.call(report.Properties1, 'Fan Mode')) {
