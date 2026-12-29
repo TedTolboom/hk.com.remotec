@@ -23,6 +23,7 @@
 	},
 	"icon": "{{driverAssetsPath}}/icon.svg",
 	"images": {
+		"xlarge": "{{driverAssetsPath}}/images/xlarge.jpg",
 		"large": "{{driverAssetsPath}}/images/large.jpg",
 		"small": "{{driverAssetsPath}}/images/small.jpg"
 	},

@@ -85,6 +85,7 @@
     ]
   },
   "images": {
+    "xlarge": "/assets/images/xlarge.jpg",
     "large": "/assets/images/large.jpg",
     "small": "/assets/images/small.jpg"
   },
@@ -1176,6 +1177,7 @@
       },
       "icon": "/drivers/ZRC-90/assets/icon.svg",
       "images": {
+        "xlarge": "/drivers/ZRC-90/assets/images/xlarge.jpg",
         "large": "/drivers/ZRC-90/assets/images/large.jpg",
         "small": "/drivers/ZRC-90/assets/images/small.jpg"
       },
@@ -2712,6 +2714,7 @@
         ]
       },
       "images": {
+        "xlarge": "/drivers/ZXT-600/assets/images/xlarge.jpg",
         "large": "/drivers/ZXT-600/assets/images/large.jpg",
         "small": "/drivers/ZXT-600/assets/images/small.jpg"
       },
