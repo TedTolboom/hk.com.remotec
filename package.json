@@ -4,7 +4,7 @@
 	"description": "This app adds support for Z-Wave devices made by Remotec Technology Ltd.",
 	"main": "app.js",
 	"devDependencies": {
-		"eslint": "^6.8.0",
+		"eslint": "^10.17.0",
 		"eslint-config-athom": "^2.1.0"
 	},
 	"scripts": {
