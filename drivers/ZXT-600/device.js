@@ -56,6 +56,13 @@ class ZXT600 extends ZwaveDevice {
     // print the node's info to the console
     // this.printNode();
 
+    // Devices paired before these capabilities were added (July 2018) don't have them yet
+    const missingCapabilities = ['AC_onoff', 'FAN_mode'].filter(capabilityId => !this.hasCapability(capabilityId));
+    for (const capabilityId of missingCapabilities) {
+      this.log('Adding missing capability', capabilityId);
+      await this.addCapability(capabilityId).catch(this.error);
+    }
+
     this.registerCapability('measure_temperature', 'SENSOR_MULTILEVEL', {
       getOpts: {
         getOnStart: true, // get the initial value on app start
@@ -107,6 +114,11 @@ class ZXT600 extends ZwaveDevice {
 
           // Update thermostat setpoint based on matching thermostat mode
           const setPointType = mapMode2Setpoint[report.Level.Mode];
+          // Ignore modes the app doesn't support (e.g. Auto, Auxiliary Heat, Furnace)
+          if (typeof setPointType === 'undefined') {
+            this.error('Unsupported thermostat mode reported:', report.Level.Mode);
+            return null;
+          }
           this.setStoreValue('thermostatSetpointType', setPointType).catch(this.error);
           // Update setPoint Value or trigger get command to retrieve setpoint
           if (setPointType !== 'not supported') {
