@@ -149,7 +149,7 @@ class ZXT600 extends ZwaveDevice {
         pollMultiplication: 60000,
       },
       getParser: () => {
-        const setPointType = (this.getStoreValue('thermostatSetpointType') !== 'not supported' ? this.getStoreValue('thermostatSetpointType') || 'Heating 1' : 'Heating 1');
+        const setPointType = this.readBackSetpointType || (this.getStoreValue('thermostatSetpointType') !== 'not supported' ? this.getStoreValue('thermostatSetpointType') || 'Heating 1' : 'Heating 1');
         return {
           Level: {
             'Setpoint Type': setPointType,
@@ -170,6 +170,7 @@ class ZXT600 extends ZwaveDevice {
         bufferValue.writeUInt16BE(Math.round(roundedValue * 10));
 
         this.setStoreValue(`thermostatSetpointValue.${setPointType}`, roundedValue).catch(this.error);
+        this.scheduleSetpointReadBack(setPointType);
 
         return {
           Level: {
@@ -231,7 +232,7 @@ class ZXT600 extends ZwaveDevice {
       setParserV4: (value) => {
         this.log('Setting FAN mode to:', value);
         // A fan command can switch the device on: read the thermostat mode back
-        this.scheduleModeReadBack();
+        this.scheduleReadBack('mode', () => this.refreshCapabilityValue('AC_mode', 'THERMOSTAT_MODE'));
 
         return {
           Properties1: {
@@ -253,21 +254,34 @@ class ZXT600 extends ZwaveDevice {
     });
   }
 
-  // Read the thermostat mode once after the last command, and retry once if the device doesn't answer
-  scheduleModeReadBack(delay = READ_BACK_DELAY, retry = true) {
-    this.homey.clearTimeout(this.modeReadBackTimeout);
-    this.modeReadBackTimeout = this.homey.setTimeout(() => {
-      const timeout = this.modeReadBackTimeout;
-      this.refreshCapabilityValue('AC_mode', 'THERMOSTAT_MODE').catch(() => {
+  // The device stores whole degrees and can miss a setpoint sent directly after another command:
+  // read back the setpoint that it really has
+  scheduleSetpointReadBack(setPointType) {
+    this.scheduleReadBack(`setpoint.${setPointType}`, () => {
+      // The getParser runs synchronously in this call and reads the type
+      this.readBackSetpointType = setPointType;
+      const read = this.refreshCapabilityValue('target_temperature', 'THERMOSTAT_SETPOINT');
+      this.readBackSetpointType = null;
+      return read;
+    });
+  }
+
+  // Read a value once after the last command, and retry once if the device doesn't answer
+  scheduleReadBack(id, read, delay = READ_BACK_DELAY, retry = true) {
+    this.readBackTimeouts = this.readBackTimeouts || {};
+    this.homey.clearTimeout(this.readBackTimeouts[id]);
+    const timeout = this.homey.setTimeout(() => {
+      read().catch(() => {
         // The library logs the error; skip the retry when a newer read is scheduled
-        if (retry && timeout === this.modeReadBackTimeout) this.scheduleModeReadBack(READ_BACK_RETRY_DELAY, false);
+        if (retry && timeout === this.readBackTimeouts[id]) this.scheduleReadBack(id, read, READ_BACK_RETRY_DELAY, false);
       });
     }, delay);
+    this.readBackTimeouts[id] = timeout;
   }
 
   onDeleted() {
-    this.homey.clearTimeout(this.modeReadBackTimeout);
-    this.modeReadBackTimeout = null;
+    Object.values(this.readBackTimeouts || {}).forEach((timeout) => this.homey.clearTimeout(timeout));
+    this.readBackTimeouts = {};
     super.onDeleted();
   }
 

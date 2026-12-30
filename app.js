@@ -60,6 +60,8 @@ class RemotecZwave extends Homey.App {
       },
       Value: bufferValue,
     });
+    // ZXT-600 only: the ZXT-120 doesn't answer setpoint requests
+    if (typeof device.scheduleSetpointReadBack === 'function') device.scheduleSetpointReadBack(setPointType);
 
     // Store the setpoint of this mode, and show it when the mode is the active one
     await device.setStoreValue(`thermostatSetpointValue.${setPointType}`, roundedValue);
