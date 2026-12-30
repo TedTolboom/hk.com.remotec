@@ -1,0 +1,6 @@
+{
+  "ir_code": {
+    "missing": "Nessun codice IR impostato. Cerca il codice del tuo condizionatore nell'elenco codici di Remotec e inseriscilo nelle impostazioni del dispositivo.",
+    "rejected": "Il dispositivo non ha accettato il codice IR __code__. Scegli un codice dall'elenco codici di Remotec."
+  }
+}

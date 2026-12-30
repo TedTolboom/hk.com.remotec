@@ -1,0 +1,6 @@
+{
+  "ir_code": {
+    "missing": "Ingen IR-kod är inställd. Leta upp koden för din luftkonditionering i Remotecs kodlista och ange den i enhetens inställningar.",
+    "rejected": "Enheten accepterade inte IR-kod __code__. Välj en kod från Remotecs kodlista."
+  }
+}

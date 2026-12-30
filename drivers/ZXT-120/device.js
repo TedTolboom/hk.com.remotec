@@ -47,6 +47,18 @@ Object.values(MasterData).forEach(({ Mode, Setpoint }) => {
   mapMode2Setpoint[Mode] = Setpoint;
 });
 
+// Configuration parameters
+const PARAMETER_IR_CODE = 27;
+const PARAMETER_LEARNT_CODES = 35;
+
+// Delays (ms) before the IR code is read from the device
+const IR_CODE_START_DELAY = 15000;
+const IR_CODE_READ_BACK_DELAY = 5000;
+const IR_CODE_LEARNING_DELAY = 60000;
+const IR_CODE_RETRY_DELAY = 30000;
+// Time (ms) that a rejected IR code is shown while the previous code still works
+const REJECTED_WARNING_DURATION = 600000;
+
 class ZXT120 extends ZwaveDevice {
 
   async onNodeInit({ node }) {
@@ -245,6 +257,79 @@ class ZXT120 extends ZwaveDevice {
         return null;
       },
     });
+
+    // Show the IR code that the device really uses
+    this.scheduleIrCodeCheck({ delay: IR_CODE_START_DELAY });
+  }
+
+  async onSettings(event) {
+    const result = await super.onSettings(event);
+    const { changedKeys, newSettings } = event;
+
+    if (changedKeys.includes('IR_code_number')) {
+      this.scheduleIrCodeCheck({ delay: IR_CODE_READ_BACK_DELAY, requestedCode: newSettings.IR_code_number });
+    } else if (changedKeys.includes('IR_code_learning')) {
+      this.scheduleIrCodeCheck({ delay: IR_CODE_LEARNING_DELAY });
+    }
+    return result;
+  }
+
+  // Read the IR code after a delay. A newer check replaces a pending one; retry once when the device doesn't answer
+  scheduleIrCodeCheck({ delay, requestedCode, retry = true }) {
+    this.homey.clearTimeout(this.irCodeTimer);
+    const timer = this.homey.setTimeout(async () => {
+      try {
+        const irCode = await this.readParameter(PARAMETER_IR_CODE);
+        const hasLearntCodes = irCode === 0 && await this.readParameter(PARAMETER_LEARNT_CODES) !== 0;
+        // The IR code was changed again while reading
+        if (this.irCodeTimer !== timer) return;
+        await this.updateIrCode({ irCode, hasLearntCodes, requestedCode });
+      } catch (err) {
+        this.error('Reading the IR code failed:', err.message);
+        if (retry && this.irCodeTimer === timer) {
+          this.scheduleIrCodeCheck({ delay: IR_CODE_RETRY_DELAY, requestedCode, retry: false });
+        }
+      }
+    }, delay);
+    this.irCodeTimer = timer;
+  }
+
+  async readParameter(index) {
+    const report = await this.configurationGet({ index });
+    const value = report && report['Configuration Value'];
+    if (!Buffer.isBuffer(value) || value.length === 0) throw new Error(`No value for parameter ${index}`);
+    return value.readUIntBE(0, value.length);
+  }
+
+  // Show the IR code of the device in the settings, and warn when it can't control an air conditioner
+  async updateIrCode({ irCode, hasLearntCodes, requestedCode }) {
+    this.log('IR code of the device:', irCode, 'learnt codes:', hasLearntCodes);
+    if (this.getSetting('IR_code_number') !== irCode) {
+      await this.setSettings({ IR_code_number: irCode });
+    }
+
+    this.homey.clearTimeout(this.rejectedWarningTimer);
+    if (typeof requestedCode === 'number' && requestedCode !== irCode) {
+      this.error('IR code', requestedCode, 'not accepted, the device uses', irCode);
+      await this.setWarning(this.homey.__('ir_code.rejected', { code: requestedCode }));
+      if (irCode !== 0 || hasLearntCodes) {
+        this.rejectedWarningTimer = this.homey.setTimeout(() => {
+          this.unsetWarning().catch(this.error);
+        }, REJECTED_WARNING_DURATION);
+      }
+    } else if (irCode === 0 && !hasLearntCodes) {
+      await this.setWarning(this.homey.__('ir_code.missing'));
+    } else {
+      await this.unsetWarning();
+    }
+  }
+
+  onDeleted() {
+    this.homey.clearTimeout(this.irCodeTimer);
+    this.homey.clearTimeout(this.rejectedWarningTimer);
+    // Prevent a retry of a read that is still running
+    this.irCodeTimer = null;
+    super.onDeleted();
   }
 
 }

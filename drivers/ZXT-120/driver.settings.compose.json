@@ -358,7 +358,7 @@
 		"children": [
 			{
 				"id": "IR_code_number",
-				"value": 857,
+				"value": 0,
 				"label": {
 					"en": "IR code from the built-in library",
 					"nl": "IR-code uit de ingebouwde bibliotheek",
@@ -375,19 +375,19 @@
 					"ar": "رمز IR من المكتبة المدمجة"
 				},
 				"hint": {
-					"en": "Parameter 27. Look up the code of your air conditioner on the Remotec code finder page. 0 = use the learnt codes.",
-					"nl": "Parameter 27. Zoek de code van je airco op de code finder-pagina van Remotec. 0 = de geleerde codes gebruiken.",
-					"de": "Parameter 27. Suche den Code deines Klimageräts auf der Code-Finder-Seite von Remotec. 0 = gelernte Codes verwenden.",
-					"fr": "Paramètre 27. Cherchez le code de votre climatiseur sur la page de recherche de codes de Remotec. 0 = utiliser les codes appris.",
-					"it": "Parametro 27. Cerca il codice del tuo condizionatore nella pagina di ricerca codici di Remotec. 0 = usa i codici appresi.",
-					"sv": "Parameter 27. Leta upp koden för din luftkonditionering på Remotecs kodsökningssida. 0 = använd de inlärda koderna.",
-					"no": "Parameter 27. Finn koden for klimaanlegget ditt på Remotecs kodesøkside. 0 = bruk de innlærte kodene.",
-					"es": "Parámetro 27. Busca el código de tu aire acondicionado en la página de búsqueda de códigos de Remotec. 0 = usar los códigos aprendidos.",
-					"da": "Parameter 27. Find koden til dit klimaanlæg på Remotecs kodefinder-side. 0 = brug de lærte koder.",
-					"ru": "Параметр 27. Найдите код вашего кондиционера на странице поиска кодов Remotec. 0 = использовать выученные коды.",
-					"pl": "Parametr 27. Znajdź kod swojego klimatyzatora na stronie wyszukiwarki kodów Remotec. 0 = użyj nauczonych kodów.",
-					"ko": "파라미터 27. Remotec 코드 찾기 페이지에서 에어컨 코드를 찾으세요. 0 = 학습한 코드 사용.",
-					"ar": "المعلمة 27. ابحث عن رمز مكيفك في صفحة البحث عن الرموز لدى Remotec. 0 = استخدام الرموز المُتعلَّمة."
+					"en": "Parameter 27. Look up the code of your air conditioner on the Remotec code finder page. 0 = use the learnt codes. Without a valid code the ZXT-120 cannot control the air conditioner.",
+					"nl": "Parameter 27. Zoek de code van je airco op de code finder-pagina van Remotec. 0 = de geleerde codes gebruiken. Zonder geldige code kan de ZXT-120 de airco niet bedienen.",
+					"de": "Parameter 27. Suche den Code deines Klimageräts auf der Code-Finder-Seite von Remotec. 0 = gelernte Codes verwenden. Ohne gültigen Code kann der ZXT-120 das Klimagerät nicht steuern.",
+					"fr": "Paramètre 27. Cherchez le code de votre climatiseur sur la page de recherche de codes de Remotec. 0 = utiliser les codes appris. Sans code valide, le ZXT-120 ne peut pas commander le climatiseur.",
+					"it": "Parametro 27. Cerca il codice del tuo condizionatore nella pagina di ricerca codici di Remotec. 0 = usa i codici appresi. Senza un codice valido lo ZXT-120 non può controllare il condizionatore.",
+					"sv": "Parameter 27. Leta upp koden för din luftkonditionering på Remotecs kodsökningssida. 0 = använd de inlärda koderna. Utan en giltig kod kan ZXT-120 inte styra luftkonditioneringen.",
+					"no": "Parameter 27. Finn koden for klimaanlegget ditt på Remotecs kodesøkside. 0 = bruk de innlærte kodene. Uten en gyldig kode kan ZXT-120 ikke styre klimaanlegget.",
+					"es": "Parámetro 27. Busca el código de tu aire acondicionado en la página de búsqueda de códigos de Remotec. 0 = usar los códigos aprendidos. Sin un código válido, el ZXT-120 no puede controlar el aire acondicionado.",
+					"da": "Parameter 27. Find koden til dit klimaanlæg på Remotecs kodefinder-side. 0 = brug de lærte koder. Uden en gyldig kode kan ZXT-120 ikke styre klimaanlægget.",
+					"ru": "Параметр 27. Найдите код вашего кондиционера на странице поиска кодов Remotec. 0 = использовать выученные коды. Без действительного кода ZXT-120 не может управлять кондиционером.",
+					"pl": "Parametr 27. Znajdź kod swojego klimatyzatora na stronie wyszukiwarki kodów Remotec. 0 = użyj nauczonych kodów. Bez prawidłowego kodu ZXT-120 nie może sterować klimatyzatorem.",
+					"ko": "파라미터 27. Remotec 코드 찾기 페이지에서 에어컨 코드를 찾으세요. 0 = 학습한 코드 사용. 유효한 코드가 없으면 ZXT-120이 에어컨을 제어할 수 없습니다.",
+					"ar": "المعلمة 27. ابحث عن رمز مكيفك في صفحة البحث عن الرموز لدى Remotec. 0 = استخدام الرموز المُتعلَّمة. بدون رمز صالح لا يمكن لجهاز ZXT-120 التحكم في المكيف."
 				},
 				"zwave": {
 					"index": 27,
