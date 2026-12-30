@@ -47,6 +47,10 @@ Object.values(MasterData).forEach(({ Mode, Setpoint }) => {
   mapMode2Setpoint[Mode] = Setpoint;
 });
 
+// The device doesn't answer directly after a command: wait before reading back (ms)
+const READ_BACK_DELAY = 5000;
+const READ_BACK_RETRY_DELAY = 10000;
+
 class ZXT600 extends ZwaveDevice {
 
   async onNodeInit({ node }) {
@@ -226,6 +230,9 @@ class ZXT600 extends ZwaveDevice {
       set: 'THERMOSTAT_FAN_MODE_SET',
       setParserV4: (value) => {
         this.log('Setting FAN mode to:', value);
+        // A fan command can switch the device on: read the thermostat mode back
+        this.scheduleModeReadBack();
+
         return {
           Properties1: {
             'Fan Mode': value,
@@ -244,6 +251,24 @@ class ZXT600 extends ZwaveDevice {
         return null;
       },
     });
+  }
+
+  // Read the thermostat mode once after the last command, and retry once if the device doesn't answer
+  scheduleModeReadBack(delay = READ_BACK_DELAY, retry = true) {
+    this.homey.clearTimeout(this.modeReadBackTimeout);
+    this.modeReadBackTimeout = this.homey.setTimeout(() => {
+      const timeout = this.modeReadBackTimeout;
+      this.refreshCapabilityValue('AC_mode', 'THERMOSTAT_MODE').catch(() => {
+        // The library logs the error; skip the retry when a newer read is scheduled
+        if (retry && timeout === this.modeReadBackTimeout) this.scheduleModeReadBack(READ_BACK_RETRY_DELAY, false);
+      });
+    }, delay);
+  }
+
+  onDeleted() {
+    this.homey.clearTimeout(this.modeReadBackTimeout);
+    this.modeReadBackTimeout = null;
+    super.onDeleted();
   }
 
 }
