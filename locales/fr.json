@@ -1,0 +1,6 @@
+{
+  "ir_code": {
+    "missing": "Aucun code IR n'est défini. Cherchez le code de votre climatiseur dans la liste de codes de Remotec et saisissez-le dans les paramètres de l'appareil.",
+    "rejected": "L'appareil n'a pas accepté le code IR __code__. Choisissez un code dans la liste de codes de Remotec."
+  }
+}

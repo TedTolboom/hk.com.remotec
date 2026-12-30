@@ -1,1 +1,6 @@
-{}
+{
+  "ir_code": {
+    "missing": "No IR code is set. Look up the code of your air conditioner in the Remotec code list and enter it in the device settings.",
+    "rejected": "The device did not accept IR code __code__. Choose a code from the Remotec code list."
+  }
+}

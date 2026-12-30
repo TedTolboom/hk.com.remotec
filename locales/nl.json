@@ -1,0 +1,6 @@
+{
+  "ir_code": {
+    "missing": "Er is geen IR-code ingesteld. Zoek de code van je airco op in de codelijst van Remotec en vul die in bij de apparaatinstellingen.",
+    "rejected": "Het apparaat accepteert IR-code __code__ niet. Kies een code uit de codelijst van Remotec."
+  }
+}
